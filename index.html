@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évaluation – Accueil Sécurité (HSE)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        safety: {
+                            orange: '#f97316',
+                            'orange-dark': '#ea580c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- EN-TÊTE -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30 no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-safety-orange flex items-center justify-center shrink-0 shadow">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold leading-tight truncate">Accueil Sécurité HSE</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-300 truncate">Évaluation réglementaire &bull; Contrat Kem One</p>
+                </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Bouton Copier le lien -->
+                <button id="btn-copy-header" type="button" class="flex items-center gap-1.5 bg-navy-800 hover:bg-navy-700 border border-slate-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition shrink-0">
+                    <svg class="w-4 h-4 text-slate-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Copier le lien</span>
+                </button>
+                <!-- Bouton QR Code -->
+                <button id="btn-open-qr" type="button" class="flex items-center gap-2 bg-navy-800 hover:bg-navy-700 border border-slate-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-lg transition shrink-0">
+                    <svg class="w-4 h-4 text-safety-orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                    </svg>
+                    <span>QR Code</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ÉCRAN 1 : IDENTIFICATION -->
+        <section id="screen-intro" class="fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-navy-800 px-6 py-6 text-white">
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-safety-orange px-2.5 py-1 rounded-md mb-2">
+                        Obligatoire avant intervention
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold">Identification du participant</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Merci de renseigner vos informations avant de démarrer le questionnaire de 13 questions.
+                    </p>
+                </div>
+
+                <form id="form-intro" class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="input-name" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                                Nom et prénom <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="input-name" required placeholder="Ex. Jean Dupont"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-safety-orange focus:border-safety-orange outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="input-company" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                                Entreprise / Statut <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="input-company" required placeholder="Ex. ADF / Intérimaire"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-safety-orange focus:border-safety-orange outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="input-contract" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                                Contrat concerné <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="input-contract" required value="Kem One" placeholder="Ex. Kem One"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-safety-orange focus:border-safety-orange outline-none text-sm transition">
+                        </div>
+
+                        <div>
+                            <label for="input-date" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                                Date de l'accueil sécurité <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="input-date" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-safety-orange focus:border-safety-orange outline-none text-sm transition">
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full bg-safety-orange hover:bg-safety-orange-dark text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-base">
+                            <span>Commencer le questionnaire</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 text-xs text-slate-600 flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-navy-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p>
+                        Le questionnaire comporte <strong>13 questions</strong> (générales HSE et spécifiques <strong>Kem One</strong>). Un score minimum de <strong>11/13</strong> (~84,6 %) est requis pour valider l'accueil sécurité.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÉCRAN 2 : QUESTIONNAIRE -->
+        <section id="screen-quiz" class="hidden fade-in space-y-6">
+            <!-- Bandeau de statut du quiz -->
+            <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm text-sm">
+                <div class="font-semibold text-navy-900 truncate pr-2" id="quiz-participant-label">Participant</div>
+                <div class="font-bold text-safety-orange whitespace-nowrap" id="quiz-progress-text">0 / 13 répondues</div>
+            </div>
+
+            <!-- Barre de progression -->
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-safety-orange h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Conteneur des questions -->
+            <div id="questions-container" class="space-y-5"></div>
+
+            <!-- Bloc Engagement -->
+            <div class="bg-white rounded-2xl border-2 border-slate-200 p-5 sm:p-6 shadow-sm">
+                <label class="flex items-start gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="checkbox-engagement" class="w-5 h-5 mt-0.5 rounded border-slate-300 text-safety-orange focus:ring-safety-orange shrink-0">
+                    <span class="text-sm text-slate-800 leading-relaxed">
+                        <strong class="text-navy-900">Engagement :</strong> « Je certifie avoir suivi l'accueil sécurité, compris les consignes de prévention, les règles d'or et les conduites à tenir en cas d'urgence, et m'engage à les appliquer sur le terrain. »
+                    </span>
+                </label>
+            </div>
+
+            <!-- Message d'erreur validation -->
+            <div id="quiz-error-msg" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium"></div>
+
+            <!-- Bouton Valider -->
+            <div class="pt-1 pb-4">
+                <button id="btn-submit-quiz" type="button"
+                    class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                    <span>Valider et afficher mon résultat</span>
+                    <svg class="w-5 h-5 text-safety-orange" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ÉCRAN 3 : RÉSULTAT / ATTESTATION -->
+        <section id="screen-result" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card">
+                <!-- En-tête résultat -->
+                <div class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50 flex flex-col items-start gap-5">
+                    <div id="result-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base shadow"></div>
+
+                    <div class="flex items-center gap-5">
+                        <div id="score-circle" class="w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 font-extrabold shrink-0 bg-white shadow-sm">
+                            <span id="score-value" class="text-3xl leading-none">0/13</span>
+                            <span id="score-percent" class="text-xs font-semibold mt-1">0%</span>
+                        </div>
+                        <div>
+                            <h3 id="result-title" class="text-xl font-bold text-navy-900">Résultat</h3>
+                            <p id="result-subtitle" class="text-sm text-slate-600 mt-1 max-w-md"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fiche participant -->
+                <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm border-b border-slate-200">
+                    <div>
+                        <span class="text-slate-500 block text-xs uppercase font-semibold">Nom et prénom</span>
+                        <span id="res-name" class="font-bold text-navy-900 text-base">-</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block text-xs uppercase font-semibold">Entreprise / Statut</span>
+                        <span id="res-company" class="font-bold text-navy-900 text-base">-</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block text-xs uppercase font-semibold">Contrat concerné</span>
+                        <span id="res-contract" class="font-bold text-navy-900 text-base">-</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block text-xs uppercase font-semibold">Date de l'accueil</span>
+                        <span id="res-date" class="font-bold text-navy-900 text-base">-</span>
+                    </div>
+                </div>
+
+                <!-- Détail de la correction -->
+                <div class="p-6">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Détail de la correction</h4>
+                    <div id="correction-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Boutons d'action fin -->
+            <div class="flex flex-col sm:flex-row gap-3 no-print">
+                <button id="btn-print" type="button"
+                    class="flex-1 bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Imprimer / PDF</span>
+                </button>
+                <button id="btn-restart" type="button"
+                    class="flex-1 bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 font-bold py-3.5 px-6 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span id="btn-restart-label">Recommencer l'évaluation</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALE QR CODE -->
+    <div id="modal-qr" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 relative fade-in">
+            <button id="btn-close-qr" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="flex flex-col items-center text-center">
+                <h3 class="text-lg font-extrabold text-navy-900">Scanner pour accéder</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-4">
+                    Faites scanner ce QR code ou copiez le lien ci-dessous pour les postes sans téléphone.
+                </p>
+                <div class="p-4 bg-white rounded-xl border-2 border-slate-200 shadow-inner mb-4 flex items-center justify-center">
+                    <div id="qrcode-canvas"></div>
+                </div>
+                <div class="w-full mb-3">
+                    <input type="text" id="qr-url-input" readonly class="w-full px-3 py-2 text-xs text-slate-600 bg-slate-50 border border-slate-300 rounded-lg text-center select-all focus:outline-none">
+                </div>
+                <button id="btn-copy-url" type="button" class="w-full bg-slate-100 hover:bg-slate-200 text-navy-900 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                    Copier le lien
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer class="text-center text-xs text-slate-500 py-6 no-print">
+        Évaluation Accueil Sécurité HSE &bull; Contrat Kem One
+    </footer>
+
+    <script>
+        /**
+         * Base de données des 13 questions HSE & Kem One
+         * type: 'single' (choix unique) ou 'multiple' (choix multiples stricts)
+         * correct: tableau des indices des bonnes réponses (ordre équilibré)
+         */
+        const QUESTIONS = [
+            {
+                id: 'Q1',
+                type: 'single',
+                text: "À propos de la médecine du travail et de l'aptitude au travail, quelle affirmation est exacte ?",
+                options: [
+                    "Je dois obligatoirement passer par mon manager pour contacter la médecine du travail",
+                    "L'avis d'aptitude n'est délivré que tous les 10 ans",
+                    "Je peux contacter la médecine du travail directement en toute confidentialité, et un poste aménagé nécessite une validation médicale"
+                ],
+                correct: [2]
+            },
+            {
+                id: 'Q2',
+                type: 'single',
+                text: "Quelle est la règle concernant l'alcool, les drogues et les médicaments prescrits ?",
+                options: [
+                    "Tolérance zéro pour l'alcool et les drogues ; obligation d'informer son supérieur si un médicament prescrit altère la vigilance, l'attention ou les réflexes",
+                    "Un verre est toléré pendant la pause repas hors zone de production",
+                    "Les médicaments prescrits n'ont jamais besoin d'être signalés"
+                ],
+                correct: [0]
+            },
+            {
+                id: 'Q3',
+                type: 'single',
+                text: "Lors d'un déversement accidentel de produit chimique, quelle est la conduite à tenir ?",
+                options: [
+                    "Nettoyer immédiatement avec le premier absorbant trouvé sans lire la FDS ni vérifier l'étiquette",
+                    "Rester calme, ne pas toucher un contenant non étiqueté, consulter la FDS/FDSS, porter les EPI adaptés, sécuriser/baliser la zone et alerter (04 42 35 18 18 en cas de situation grave)",
+                    "Attendre la fin du poste pour signaler la fuite"
+                ],
+                correct: [1]
+            },
+            {
+                id: 'Q4',
+                type: 'single',
+                text: "Quelle est la bonne séquence de la méthode PAST en cas d'urgence / accident ?",
+                options: [
+                    "Prévenir – Agir – Soigner – Témoigner",
+                    "Prendre des photos – Appeler le 15 – Déplacer la victime – Ranger le matériel",
+                    "Protéger (sécuriser la zone avant d'intervenir) – Alerter (04 42 35 18 18 avec localisation, nature, état de la victime) – Secourir – Transmettre"
+                ],
+                correct: [2]
+            },
+            {
+                id: 'Q5',
+                type: 'single',
+                text: "À partir de quel niveau sonore le port de protections auditives est-il obligatoire, et quelle est la règle d'or face à un doute ou un danger ?",
+                options: [
+                    "Dès 80 dB ; et en cas de doute ou de danger, la règle est « STOP » (on arrête, on se met en sécurité et on alerte)",
+                    "Dès 95 dB ; on continue si l'intervention dure moins de 10 minutes",
+                    "Uniquement lors de l'utilisation d'une meuleuse"
+                ],
+                correct: [0]
+            },
+            {
+                id: 'Q6',
+                type: 'single',
+                text: "Lors d'une ouverture de circuit ou d'une intervention sur un système alimenté en énergie, que faut-il impérativement faire ?",
+                options: [
+                    "Ouvrir légèrement la bride pour voir s'il reste de la pression avant de consigner",
+                    "Vérifier le permis de travail et la mise au travail, assurer la consignation/condamnation et l'absence d'énergie/pression résiduelle, porter les EPI adaptés (lunettes étanches, gants chimiques…) et appliquer le STOP en cas d'écoulement inattendu",
+                    "Travailler face au vent pour mieux sentir les éventuelles émanations"
+                ],
+                correct: [1]
+            },
+            {
+                id: 'Q7',
+                type: 'multiple',
+                text: "En travaux en hauteur et levage, quelles règles sont obligatoires ? (Plusieurs réponses possibles)",
+                options: [
+                    "Utiliser une échelle uniquement comme moyen d'accès et jamais comme poste de travail",
+                    "Un levage reste autorisé quel que soit le vent dès lors que la grue est vérifiée",
+                    "Ne jamais passer ou stationner sous une charge suspendue et ne jamais guider une charge directement avec les mains",
+                    "Utiliser un sac à fermeture positive / gamatte pour le matériel (seau interdit) et sécuriser la boulonnerie sur caillebotis (filet/bâche, goupille de sécurité sur boulonneuse)"
+                ],
+                correct: [0, 2, 3]
+            },
+            {
+                id: 'Q8',
+                type: 'single',
+                text: "Face à un matériau suspect pouvant contenir de l'amiante, des FCR ou du plomb, quelle est la consigne en cas de découverte fortuite ?",
+                options: [
+                    "Gratter légèrement le matériau pour vérifier sa texture avant d'appeler",
+                    "Continuer le chantier si l'on porte un masque anti-poussière standard",
+                    "Appliquer immédiatement « DOUTE = STOP », ne plus manipuler, alerter sa hiérarchie et le client, et vérifier le RAT / repérages (ex. anneaux rouge/vert sur calorifuge) avant toute reprise encadrée"
+                ],
+                correct: [2]
+            },
+            {
+                id: 'Q9',
+                type: 'single',
+                text: "Dans quel délai doit être déclarée une situation d'accident du travail ?",
+                options: [
+                    "Uniquement si un arrêt de travail est prescrit",
+                    "Sous 24 heures (et jusqu'à 48 heures pour les intérimaires en coordination avec l'agence d'intérim, en informant au plus vite le réseau HSE)",
+                    "Sous 10 jours ouvrés"
+                ],
+                correct: [1]
+            },
+            {
+                id: 'Q10',
+                type: 'single',
+                text: "Sur le site de Kem One, quelle est la limitation de vitesse et quelle règle s'applique dès que le moteur est démarré ?",
+                options: [
+                    "50 km/h ; ceinture obligatoire uniquement hors zone atelier",
+                    "20 km/h uniquement ; ceinture de sécurité obligatoire et téléphone toléré si la vitesse n’est pas dépassée",
+                    "30 km/h ; ceinture de sécurité obligatoire pour le conducteur et les passagers dès que le moteur est démarré, téléphone interdit au volant, et circulation obligatoire sur les zones piétonnes"
+                ],
+                correct: [2]
+            },
+            {
+                id: 'Q11',
+                type: 'single',
+                text: "Quels sont les points d'accès et de repères principaux évoqués sur le contrat Kem One ?",
+                options: [
+                    "Accès obligatoire par la 3e sortie du rond-point de l'avenue d'Auguette ; ateliers ADF en bas de la zone INFRA",
+                    "Entrée principale INEOS réservée aux véhicules légers ; vestiaires au B79",
+                    "Tous les portails de la plateforme sont accessibles librement avec le badge, à n’importe quelle heure"
+                ],
+                correct: [0]
+            },
+            {
+                id: 'Q12',
+                type: 'single',
+                text: "Parmi les substances chimiques présentées sur le contrat Kem One, laquelle est strictement interdite pour les intérimaires ?",
+                options: [
+                    "Le chlorure ferrique",
+                    "L’amiante (CMR avéré, toxique et nocif)",
+                    "L'eau déminéralisée"
+                ],
+                correct: [1]
+            },
+            {
+                id: 'Q13',
+                type: 'single',
+                text: "Sur le site de Kem One, combien existe-t-il de règles d'or du site et quel est le devoir de chacun ?",
+                options: [
+                    "5 règles d'or et aucun devoir particulier",
+                    "12 règles d'or identiques à celles du groupe ADF",
+                    "8 règles d'or et 1 devoir : interpeller toute personne en situation d'écart ou de prise de risque"
+                ],
+                correct: [2]
+            }
+        ];
+
+        const PASSING_SCORE = 11; // Seuil officiel verrouillé : 11 / 13 (~84,6 %)
+
+        // État global de l'application
+        let participant = { name: '', company: '', contract: '', date: '' };
+        let userAnswers = {};
+
+        // Initialisation au chargement du DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pré-remplir la date du jour
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('input-date').value = today;
+
+            // Génération du DOM des questions
+            renderQuestions();
+
+            // Écouteurs d'événements
+            document.getElementById('form-intro').addEventListener('submit', startQuiz);
+            document.getElementById('btn-submit-quiz').addEventListener('click', submitQuiz);
+            document.getElementById('btn-restart').addEventListener('click', restartQuiz);
+            document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+            // Modale QR Code & Copie du lien
+            document.getElementById('btn-open-qr').addEventListener('click', openQrModal);
+            document.getElementById('btn-close-qr').addEventListener('click', closeQrModal);
+            document.getElementById('modal-qr').addEventListener('click', (e) => {
+                if (e.target.id === 'modal-qr') closeQrModal();
+            });
+            document.getElementById('btn-copy-header').addEventListener('click', () => copyCurrentUrl('btn-copy-header'));
+            document.getElementById('btn-copy-url').addEventListener('click', () => copyCurrentUrl('btn-copy-url'));
+        });
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            QUESTIONS.forEach((q, idx) => {
+                const inputType = q.type === 'multiple' ? 'checkbox' : 'radio';
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm';
+                card.id = `card-${q.id}`;
+
+                const optionsHtml = q.options.map((opt, optIdx) => `
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none has-[:checked]:border-safety-orange has-[:checked]:bg-orange-50/40">
+                        <input type="${inputType}" name="${q.id}" value="${optIdx}"
+                            class="w-4 h-4 mt-1 text-safety-orange border-slate-300 focus:ring-safety-orange shrink-0"
+                            onchange="handleAnswerChange('${q.id}', '${q.type}')">
+                        <span class="text-sm text-slate-800 leading-relaxed">${opt}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="inline-flex items-center justify-center bg-navy-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 mt-0.5">
+                            ${q.id}
+                        </span>
+                        <h3 class="text-sm sm:text-base font-bold text-navy-900 leading-snug">
+                            ${q.text}
+                        </h3>
+                    </div>
+                    <div class="space-y-2.5">${optionsHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function handleAnswerChange(questionId, type) {
+            const checked = Array.from(document.querySelectorAll(`input[name="${questionId}"]:checked`))
+                .map(el => parseInt(el.value, 10));
+            if (checked.length > 0) {
+                userAnswers[questionId] = checked;
+            } else {
+                delete userAnswers[questionId];
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = QUESTIONS.length;
+            const percent = Math.round((answeredCount / total) * 100);
+            document.getElementById('quiz-progress-text').textContent = `${answeredCount} / ${total} répondues`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+        }
+
+        function startQuiz(e) {
+            e.preventDefault();
+            participant = {
+                name: document.getElementById('input-name').value.trim(),
+                company: document.getElementById('input-company').value.trim(),
+                contract: document.getElementById('input-contract').value.trim(),
+                date: document.getElementById('input-date').value
+            };
+
+            document.getElementById('quiz-participant-label').textContent = `${participant.name} • ${participant.company}`;
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitQuiz() {
+            const errorMsg = document.getElementById('quiz-error-msg');
+            errorMsg.classList.add('hidden');
+
+            // Vérifier que toutes les questions ont au moins une réponse
+            const unanswered = QUESTIONS.filter(q => !userAnswers[q.id] || userAnswers[q.id].length === 0);
+            if (unanswered.length > 0) {
+                errorMsg.textContent = `Merci de répondre à toutes les questions avant de valider (manquantes : ${unanswered.map(q => q.id).join(', ')}).`;
+                errorMsg.classList.remove('hidden');
+                const firstCard = document.getElementById(`card-${unanswered[0].id}`);
+                if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Vérifier la case d'engagement
+            if (!document.getElementById('checkbox-engagement').checked) {
+                errorMsg.textContent = "Vous devez cocher la case d'engagement pour valider votre évaluation.";
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Calcul du score
+            let score = 0;
+            const correctionList = document.getElementById('correction-list');
+            correctionList.innerHTML = '';
+
+            QUESTIONS.forEach(q => {
+                const selected = (userAnswers[q.id] || []).slice().sort((a, b) => a - b);
+                const correct = q.correct.slice().sort((a, b) => a - b);
+                const isCorrect = selected.length === correct.length && selected.every((val, i) => val === correct[i]);
+
+                if (isCorrect) score++;
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-xl border text-sm ${isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-red-50/60 border-red-200'}`;
+
+                const correctText = correct.map(idx => `• ${q.options[idx]}`).join('<br>');
+                item.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-bold text-navy-900">${q.id} – ${q.text}</span>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-bold shrink-0 ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}">
+                            ${isCorrect ? 'Correct' : 'Incorrect'}
+                        </span>
+                    </div>
+                    ${!isCorrect ? `<div class="mt-2 text-xs text-slate-700"><strong>Bonne(s) réponse(s) :</strong><br>${correctText}</div>` : ''}
+                `;
+                correctionList.appendChild(item);
+            });
+
+            // Calcul pourcentage & statut (>= 11/13 = Validé)
+            const percent = Math.round((score / QUESTIONS.length) * 100);
+            const passed = score >= PASSING_SCORE;
+
+            document.getElementById('score-value').textContent = `${score}/${QUESTIONS.length}`;
+            document.getElementById('score-percent').textContent = `${percent}%`;
+
+            const scoreCircle = document.getElementById('score-circle');
+            const resultBadge = document.getElementById('result-badge');
+            const resultTitle = document.getElementById('result-title');
+            const resultSubtitle = document.getElementById('result-subtitle');
+            const btnRestartLabel = document.getElementById('btn-restart-label');
+
+            if (passed) {
+                scoreCircle.className = 'w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-emerald-600 text-emerald-700 font-extrabold shrink-0 bg-white shadow-sm';
+                resultBadge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base bg-emerald-600 text-white shadow';
+                resultBadge.innerHTML = `<span>✓</span><span>ACCUEIL SÉCURITÉ VALIDÉ</span>`;
+                resultTitle.textContent = "Félicitations, évaluation réussie !";
+                resultSubtitle.textContent = `Vous avez obtenu ${score}/${QUESTIONS.length} (${percent} %), dépassant le seuil requis de ${PASSING_SCORE}/${QUESTIONS.length}. Vous pouvez imprimer ou enregistrer votre attestation en PDF.`;
+                btnRestartLabel.textContent = "Nouveau participant";
+            } else {
+                scoreCircle.className = 'w-24 h-24 rounded-full flex flex-col items-center justify-center border-4 border-red-600 text-red-700 font-extrabold shrink-0 bg-white shadow-sm';
+                resultBadge.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm sm:text-base bg-red-600 text-white shadow';
+                resultBadge.innerHTML = `<span>✗</span><span>NON VALIDÉ – À REPASSER</span>`;
+                resultTitle.textContent = "Seuil de validation non atteint";
+                resultSubtitle.textContent = `Vous avez obtenu ${score}/${QUESTIONS.length} (${percent} %). Un minimum de ${PASSING_SCORE}/${QUESTIONS.length} bonnes réponses est requis. Consultez le détail des erreurs ci-dessous puis recommencez l'évaluation.`;
+                btnRestartLabel.textContent = "Recommencer l'évaluation";
+            }
+
+            // Remplissage des infos participant
+            document.getElementById('res-name').textContent = participant.name;
+            document.getElementById('res-company').textContent = participant.company;
+            document.getElementById('res-contract').textContent = participant.contract;
+            document.getElementById('res-date').textContent = participant.date ? new Date(participant.date).toLocaleDateString('fr-FR') : '-';
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            userAnswers = {};
+            document.querySelectorAll('#questions-container input').forEach(el => el.checked = false);
+            document.getElementById('checkbox-engagement').checked = false;
+            document.getElementById('quiz-error-msg').classList.add('hidden');
+            updateProgress();
+
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-intro').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openQrModal() {
+            const modal = document.getElementById('modal-qr');
+            const qrContainer = document.getElementById('qrcode-canvas');
+            const urlInput = document.getElementById('qr-url-input');
+            const currentUrl = window.location.href;
+
+            urlInput.value = currentUrl;
+            qrContainer.innerHTML = '';
+
+            try {
+                if (typeof QRCode === 'function') {
+                    new QRCode(qrContainer, {
+                        text: currentUrl,
+                        width: 200,
+                        height: 200,
+                        colorDark: '#0f172a',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    qrContainer.innerHTML = '<p class="text-sm text-red-600 text-center">Bibliothèque QR Code non chargée.</p>';
+                }
+            } catch (err) {
+                console.error('Erreur lors de la génération du QR Code :', err);
+                qrContainer.innerHTML = '<p class="text-sm text-red-600 text-center">Impossible de générer le QR Code pour cette URL.</p>';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeQrModal() {
+            document.getElementById('modal-qr').classList.add('hidden');
+        }
+
+        function copyCurrentUrl(buttonId) {
+            const url = window.location.href;
+            const btn = document.getElementById(buttonId);
+            const originalHtml = btn.innerHTML;
+
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = url;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                btn.innerHTML = '<span class="text-emerald-600 font-bold">✓ Lien copié !</span>';
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                }, 2500);
+            } catch (err) {
+                console.error('Erreur lors de la copie :', err);
+            }
+        }
+    </script>
+</body>
+</html>
